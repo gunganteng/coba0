@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #dcdcdc;
+    }
+    .container{
+        width: 1100px;
+        margin: 40px auto;
+        display: flex;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    .menu{
+        width: 40%;
+        background: #0d9ff3;
+        color: white;
+        padding: 30px;
+    }
+    .menu h2{
+        background: #1c5fb8;
+        display: inline;
+        padding: 5px 10px;
+    }
+    .menu input{
+        width: 100%;
+        padding: 8px;
+        border-radius: 6px;
+        border: none;
+        margin-top: 5px;
+    }
+    .menu button{
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        background: black;
+        color: white;
+    }
+    .menu button:hover{
+        background: #333;
+    }
+    .keranjang{
+        width: 60%;
+        padding: 30px;
+        background: #f4f4f4;
+    }
+    table{
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10px;
+        background: white;
+    }
+    th,
+    td{
+        border: 1px solid #bbb;
+        padding: 8px;
+        text-align: center;
+    }
+
+    th{
+        background: #222;
+        color: white;
+    }
+
+    button{
+        padding: 10px 15px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        color: white;
+    }
+    .bayar {
+        background: green;
+    }
+    .cetak{
+        background: #6d4c41;
+    }
+
+    @media print{
+        body * {
+            visibility: hidden;
+        }
+        #areaStruk,
+        #areaStruk {
+            visibility: visible;
+        }
+        #areaStruk{
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+        }
+    }
+    @media (max-width: 1200px){
+        .container{
+            width: 95%;
+        }
+    }
+    @media (max-width: 992px){
+        .container{
+            flex-direction: column;
+            width: 95%;
+            margin: 20px auto;
+        }
+        .menu,
+        .keranjang{
+            width: 100%;
+        }
+    }
+    @media (max-width: 600px){
+        body{
+            font-size: 14px;
+        }
+        .container{
+            flex-direction: column;
+            margin: 10px;
+            box-shadow: none;
+        }
+        .menu,
+        .keranjang{
+            width: 100%;
+            padding: 20px;
+        }
+        table{
+            font-size: 12px;
+        }
+        th,
+        td{
+            padding: 6px;
+        }
+        button {
+            padding: 8px;
+            font-size: 14px;
+            width: 100%;
+            margin-top: 5px;
+        }
+    }
+</style>
+<body>
+    <div class="container">
+        <div class="menu">
+            <h2>menu</h2><br><br>
+
+            nomor meja:
+            <input type="number" id="meja"><br><br>
+
+            qty:
+            <input type="number" id="qty" value="1"><br>
+            <button onclick="tambahitem('nasi goreng',15000)">nasi goreng (15.000)</button>
+            <button onclick="tambahitem('mie ayam',12000)">mie ayam (12.000)</button>
+            <button onclick="tambahitem('es teh',5000)">es teh (5.000)</button>
+        </div>
+        <div class="keranjang">
+
+            <h2>keranjang</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>meja</th>
+                        <th>nama</th>
+                        <th>qty</th>
+                        <th>subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="cart"></tbody>
+            </table>
+            <div>
+                <button class="pagebtn" id="prev">prev</button>
+                <span id="halaman">1</span>
+                <button class="pagebtn" id="next">next</button>
+            </div>
+            <div class="summary">
+                subtotal: rp <span id="subtotal">0</span><br>
+                diskon: rp <span id="diskon">0</span>
+                pajak 10%: rp <span id="pajak">0</span>
+
+                bayar meja:
+                <input type="number" id="mejaBayar"><br><br>
+
+                uang:
+                <input type="number" id="uang"><br><br>
+
+                <button class="bayar" id="btnBayar">bayar</button>
+                <button class="cetak" id="btnCetak">cetak</button>
+                <button class="reset" id="btnReset">reset</button>
+                
+                <div id="kembalian"></div>
+                <div id="areaStruj"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        let dataPesanan = [];
+        let currentPage = 0;
+        let rowsPagePer = 5;
+
+        const rupiah = (angka) => angka.toLocalString("id-ID")
+
+        const tambahitem = (nama , harga) =>{
+
+            let meja = document.getElementById("meja").value;
+            if(meja = ""){alert("isi nomor meja"); return;}
+
+            let qty = parseInt(document.getElementById("qty").value)
+        }
+   
+        let rows = document.querySelectorAll("#cart tr");
+        let totalRows = rowsleght
+        if(page > totalPages) page = totalPages;
+        currentPage = page;
+        document.getElementById("halaman").innerText = page;
+
+        rows.forEach(r => r.style.display = "none")
+
+        let start = (page -1) * rowsPerPage;
+        let end = start + rowsPerPage;
+
+        document.getElementById("next").onclick = () => showPage(currentPage + 1);
+        document.getElementById("prev").onclick = () => showPage(currentPage - 1);
+
+        const hitungMeja = (meja) => {
+            let subtotal = 0;
+
+            dataPesanan
+                .filter(item => item.meja == meja)
+                .forEach(item => subtotal += item.subtotal);
+
+            let diskon = subtotal > 50000 ? subtotal * 0.1 : 0;
+            let setelah = subtotal - diskon;
+            let pajak = setelah * 0.1;
+            let total = setelah + pajak;
+
+            document.getElementById("subtotal").innerText = rupiah(subtotal);
+            document.getElementById("diskon").innerText = rupiah(diskon);
+            document.getElementById("pajak").innerText = rupiah(pajak);
+            document.getElementById("total").innerText = rupiah(total);
+
+            return {subtotal, diskon, pajak, total}
+        };
+        document.getElementById("mejaBayar").oninput =
+           function () {hitungMeja(this.value);};
+
+        document.getElementById("btnBayar").onclick = function() {
+            let meja =document.getElementById("mejaBayar").value
+            let hasil = hitungMeja(meja);
+            let uang = parseInt(document.getElementById("uang").value);
+            
+            if(!uang  || uang < hasil.total) {
+                document.getElementById("kembalian")
+                .innerHTML= "<b style ='color:red'>uang kurang! </b>"
+                return;
+            }
+
+            let kembali = uang - hasil.total;
+
+                document.getElementById("kembalian")
+                .innerHTML= "<b style ='color:red'>kembalian! </b>" + rupiah(kembali) +"</b>"
+        }
+
+        document.getElementById("btnCetak").onclick = function() {
+            let meja = document.getElementById("mejaBayar").value;
+            let hasil = hitungMeja(meja)
+
+            let struk = "<h3>struk pembayaran</h3>";
+            struk += "meja: " + meja + "<br><br>";
+
+            dataPesanan
+                .filter(item => item.meja == meja)
+                .forEach(item => {
+                    struk += item.nama + "x"+ item.qty +
+                       " = Rp " + rupiah(item.subtotal) + "<br>";
+                });
+
+                struk += "<hr>";
+                struk += "Subtotal: Rp" + rupiah(hasil.subtotal) + "<br>"
+                struk += "diskon: Rp" + rupiah(hasil.diskon) + "<br>"
+                struk += "Pajak: Rp" + rupiah(hasil.pajak) + "<br>"
+                struk += "Total: Rp" + rupiah(hasil.total) + "<br>"
+
+                document.getElementById("areaStruk").innerHTML = struk;
+                window.print();
+        }
+
+        document.getElementById("btnReset").onclick = function () {
+            dataPesanan = [];
+            render();
+            document.getElementById("kembalian").innerHTML ="";
+            document.getElementById("areaStruk").innerHTML ="";   
+        }
+
+            
+        
+    </script>
+</body>
+</html>
